@@ -1,0 +1,22 @@
+services:
+  vpn:
+    build: .
+    container_name: artex-vpn
+    cap_add:
+      - NET_ADMIN            # needed to bring up the tun device / routes
+    devices:
+      - /dev/net/tun
+    volumes:
+      - ./config:/config     # current.ovpn is dropped here by rotate.sh
+    ports:
+      - "127.0.0.1:8888:8888"  # host-only, used by rotate.sh to verify the exit IP
+    restart: unless-stopped
+    networks:
+      - artexnet
+
+networks:
+  artexnet:
+    external: true
+    # IMPORTANT: set this to ARTEX's actual docker network.
+    # Find it with:  docker network ls   (likely "artex_default")
+    name: artex_default

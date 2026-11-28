@@ -1,0 +1,19 @@
+[Unit]
+Description=ARTEX VPNGate auto-rotate watchdog
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=simple
+# adjust the path + user to where you unpacked artex-vpn
+WorkingDirectory=/home/apex/artex-vpn
+ExecStart=/home/apex/artex-vpn/watch.sh
+Restart=always
+RestartSec=10
+# tune without editing the script, e.g.:
+# Environment=MODE=both
+# Environment=LOG_THRESHOLD=5
+# Environment=COUNTRY=JP
+
+[Install]
+WantedBy=multi-user.target

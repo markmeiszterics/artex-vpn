@@ -1,0 +1,10 @@
+# runtime VPN configs pulled from VPNGate - never commit these!!
+config/*.ovpn
+config/current.ovpn
+
+# logs / scratch
+*.log
+*.tmp
+
+# keep the config dir in the repo but empty
+!config/.gitkeep

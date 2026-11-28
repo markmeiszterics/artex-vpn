@@ -22,15 +22,15 @@ node automatically, while the proxy address your tool uses stays the same.
 
 ```mermaid
 flowchart LR
-    A[ARTEX / your tool] -->|HTTP&nbsp;proxy&nbsp;:8888| B[artex-vpn sidecar]
-    B -->|OpenVPN tunnel| C[VPNGate node]
-    C --> D[Internet]
-    R[rotate.sh / watch.sh] -. restart with new .ovpn .-> B
-    subgraph host [VPS host - routing untouched]
-      A
-      B
-      R
+    subgraph host["VPS host (routing untouched)"]
+      A["ARTEX / your tool"]
+      B["artex-vpn sidecar"]
+      R["rotate.sh / watch.sh"]
     end
+    A -->|"HTTP proxy :8888"| B
+    B -->|"OpenVPN tunnel"| C["VPNGate node"]
+    C --> D["Internet"]
+    R -.->|"restart with new node config"| B
 ```
 
 * **`artex-vpn` container** runs `tinyproxy` (an HTTP/HTTPS proxy on `:8888`) plus

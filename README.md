@@ -224,5 +224,5 @@ Override these in the systemd unit (`Environment=…`) or on the command line
 
 ## License
 
-MIT — see `LICENSE`. VPNGate and any upstream tools keep their own licenses and
+MIT - see `LICENSE`. VPNGate and any upstream tools keep their own licenses and
 usage policies.
